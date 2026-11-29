@@ -109,18 +109,12 @@ class _SplashScreenState extends State<SplashScreen>
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-
-                
-                       
-                     
                            Image.asset(
                             AppAssets.logo,
                             width: 350,
-                         
                             fit: BoxFit.contain,
-                            
                           ),
-                      
+                    
                   // 4. Bottom Gateway Connection Status
                   FadeTransition(
                     opacity: _fadeAnimation,
