@@ -19,6 +19,15 @@ class AppColors {
   static const Color textSecondary = Color(0xFF94A3B8);
   static const Color textMuted = Color(0xFF64748B);
 
+  // Brand Light / Onboarding Palette (Figma SherryBank Theme)
+  static const Color lightBackground = Color(0xFFFFFFFF);
+  static const Color brandNavy = Color(0xFF1D1F4B);
+  static const Color brandMint = Color(0xFF16B99B);
+  static const Color brandPurple = Color(0xFF6B4CE6);
+  static const Color lightTextSecondary = Color(0xFF64748B);
+  static const Color dotInactive = Color(0xFFD5D7E6);
+  static const Color skipText = Color(0xFF7B7F9E);
+
   // Gradient presets
   static const LinearGradient cardGradient = LinearGradient(
     colors: [Color(0xFF1E293B), Color(0xFF0F172A)],

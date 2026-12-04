@@ -6,4 +6,7 @@ class AppAssets {
   // Logos & Branding
   static const String logo = 'assets/logos/sherry_bank_logo.png';
   static const String logoSvg = 'assets/logos/sherry_bank_logo.svg';
+
+  // Onboarding Illustrations
+  static const String onboard1 = 'assets/onboard1.png';
 }
