@@ -37,7 +37,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   int _currentPage = 0;
 
-  // Slide 1 configured; additional slides (onboard2, onboard3) can be appended here.
+  // Slides 1 & 2 configured; additional slide (onboard3) can be appended here.
   static const List<OnboardingSlide> _slides = [
     OnboardingSlide(
       titleTop: 'Your Bank,',
@@ -45,6 +45,13 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       description:
           'Access your accounts, send money, pay bills and manage your finances — anytime, anywhere.',
       imageAsset: AppAssets.onboard1,
+    ),
+    OnboardingSlide(
+      titleTop: 'Manage Your Money',
+      titleHighlight: 'with Ease',
+      description:
+          'Send money, pay bills, track your spending, manage your cards — all in one place.',
+      imageAsset: AppAssets.onboard2,
     ),
   ];
 
@@ -102,6 +109,15 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       );
     } else {
       _navigateToMpin();
+    }
+  }
+
+  void _onBackPressed() {
+    if (_currentPage > 0) {
+      _pageController.previousPage(
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeOutCubic,
+      );
     }
   }
 
@@ -177,29 +193,64 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         }),
                       ),
 
-                      // Bottom Skip & Next controls
+                      // Bottom Skip/Back & Next controls
                       Padding(
                         padding: const EdgeInsets.fromLTRB(24, 22, 24, 22),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            TextButton(
-                              onPressed: _navigateToMpin,
-                              style: TextButton.styleFrom(
-                                foregroundColor: AppColors.skipText,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 12,
-                                ),
-                              ),
-                              child: Text(
-                                'Skip',
-                                style: GoogleFonts.plusJakartaSans(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.skipText,
-                                ),
-                              ),
+                            AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 200),
+                              child: _currentPage == 0
+                                  ? TextButton(
+                                      key: const ValueKey('skip_btn'),
+                                      onPressed: _navigateToMpin,
+                                      style: TextButton.styleFrom(
+                                        foregroundColor: AppColors.skipText,
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 12,
+                                          vertical: 12,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        'Skip',
+                                        style: GoogleFonts.plusJakartaSans(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w500,
+                                          color: AppColors.skipText,
+                                        ),
+                                      ),
+                                    )
+                                  : TextButton(
+                                      key: const ValueKey('back_btn'),
+                                      onPressed: _onBackPressed,
+                                      style: TextButton.styleFrom(
+                                        foregroundColor: AppColors.skipText,
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 12,
+                                          vertical: 12,
+                                        ),
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          const Icon(
+                                            Icons.arrow_back_rounded,
+                                            size: 18,
+                                            color: AppColors.skipText,
+                                          ),
+                                          const SizedBox(width: 6),
+                                          Text(
+                                            'Back',
+                                            style: GoogleFonts.plusJakartaSans(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w500,
+                                              color: AppColors.skipText,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
                             ),
 
                             Container(

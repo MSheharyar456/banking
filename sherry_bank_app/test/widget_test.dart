@@ -18,7 +18,7 @@ void main() {
     expect(find.byType(OnboardingScreen), findsOneWidget);
   });
 
-  testWidgets('OnboardingScreen renders Figma copy and navigates to MpinScreen',
+  testWidgets('OnboardingScreen flows across Slide 1, Slide 2, Back, and MpinScreen',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
@@ -30,18 +30,37 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    // Slide 1 verification
     expect(find.text('Your Bank,'), findsOneWidget);
     expect(find.text('In Your Hands'), findsOneWidget);
     expect(find.text('Skip'), findsOneWidget);
     expect(find.text('Next'), findsOneWidget);
 
+    // Advance to Slide 2
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Manage Your Money'), findsOneWidget);
+    expect(find.text('with Ease'), findsOneWidget);
+    expect(find.text('Back'), findsOneWidget);
+    expect(find.text('Next'), findsOneWidget);
+
+    // Verify Back returns to Slide 1
+    await tester.tap(find.text('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('Your Bank,'), findsOneWidget);
+    expect(find.text('Skip'), findsOneWidget);
+
+    // Advance to Slide 2 and then to MpinScreen
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
 
     expect(find.byType(MpinScreen), findsOneWidget);
   });
 
-  testWidgets('OnboardingScreen fits compact screens without overflow',
+  testWidgets('OnboardingScreen Slide 1 and Slide 2 fit compact screens without overflow',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1.0;
@@ -54,6 +73,12 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Your Bank,'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Manage Your Money'), findsOneWidget);
+    expect(find.text('with Ease'), findsOneWidget);
+    expect(find.text('Back'), findsOneWidget);
     expect(find.text('Next'), findsOneWidget);
   });
 }
