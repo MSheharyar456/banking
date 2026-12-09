@@ -3,6 +3,7 @@ class AppAssets {
   static const String splashBg = 'assets/images/splash_bg.png';
   static const String splashBgSvg = 'assets/images/splash_bg.svg';
 
+
   // Logos & Branding
   static const String logo = 'assets/logos/sherry_bank_logo.png';
   static const String logoSvg = 'assets/logos/sherry_bank_logo.svg';
