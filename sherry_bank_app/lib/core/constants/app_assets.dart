@@ -11,4 +11,5 @@ class AppAssets {
   // Onboarding Illustrations
   static const String onboard1 = 'assets/onboard1.png';
   static const String onboard2 = 'assets/onboard2.png';
+  static const String onboard3 = 'assets/onboard3.png';
 }

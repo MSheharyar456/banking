@@ -18,7 +18,8 @@ void main() {
     expect(find.byType(OnboardingScreen), findsOneWidget);
   });
 
-  testWidgets('OnboardingScreen flows across Slide 1, Slide 2, Back, and MpinScreen',
+  testWidgets(
+      'OnboardingScreen flows across all 3 slides, Back navigation, and MpinScreen',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
@@ -51,16 +52,26 @@ void main() {
     expect(find.text('Your Bank,'), findsOneWidget);
     expect(find.text('Skip'), findsOneWidget);
 
-    // Advance to Slide 2 and then to MpinScreen
+    // Advance to Slide 2 and then Slide 3
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+
+    // Slide 3 verification
+    expect(find.text('Safe, Simple &'), findsOneWidget);
+    expect(find.text('Always With You'), findsOneWidget);
+    expect(find.text('Back'), findsOneWidget);
+    expect(find.text('Get Started'), findsOneWidget);
+
+    // Tap Get Started to navigate to MpinScreen
+    await tester.tap(find.text('Get Started'));
     await tester.pumpAndSettle();
 
     expect(find.byType(MpinScreen), findsOneWidget);
   });
 
-  testWidgets('OnboardingScreen Slide 1 and Slide 2 fit compact screens without overflow',
+  testWidgets('All 3 onboarding slides fit compact screens without overflow',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1.0;
@@ -77,8 +88,12 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Manage Your Money'), findsOneWidget);
-    expect(find.text('with Ease'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Safe, Simple &'), findsOneWidget);
+    expect(find.text('Always With You'), findsOneWidget);
     expect(find.text('Back'), findsOneWidget);
-    expect(find.text('Next'), findsOneWidget);
+    expect(find.text('Get Started'), findsOneWidget);
   });
 }

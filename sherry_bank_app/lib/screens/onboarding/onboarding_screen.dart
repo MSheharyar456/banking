@@ -37,7 +37,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   int _currentPage = 0;
 
-  // Slides 1 & 2 configured; additional slide (onboard3) can be appended here.
   static const List<OnboardingSlide> _slides = [
     OnboardingSlide(
       titleTop: 'Your Bank,',
@@ -52,6 +51,13 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       description:
           'Send money, pay bills, track your spending, manage your cards — all in one place.',
       imageAsset: AppAssets.onboard2,
+    ),
+    OnboardingSlide(
+      titleTop: 'Safe, Simple &',
+      titleHighlight: 'Always With You',
+      description:
+          'Your security is our top priority. Enjoy a seamless banking experience with 24/7 support, anytime, anywhere.',
+      imageAsset: AppAssets.onboard3,
     ),
   ];
 
@@ -193,111 +199,127 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         }),
                       ),
 
-                      // Bottom Skip/Back & Next controls
+                      // Bottom Skip/Back & Next/Get Started controls
                       Padding(
                         padding: const EdgeInsets.fromLTRB(24, 22, 24, 22),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 200),
-                              child: _currentPage == 0
-                                  ? TextButton(
-                                      key: const ValueKey('skip_btn'),
-                                      onPressed: _navigateToMpin,
-                                      style: TextButton.styleFrom(
-                                        foregroundColor: AppColors.skipText,
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 12,
-                                          vertical: 12,
-                                        ),
-                                      ),
-                                      child: Text(
-                                        'Skip',
-                                        style: GoogleFonts.plusJakartaSans(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w500,
-                                          color: AppColors.skipText,
-                                        ),
-                                      ),
-                                    )
-                                  : TextButton(
-                                      key: const ValueKey('back_btn'),
-                                      onPressed: _onBackPressed,
-                                      style: TextButton.styleFrom(
-                                        foregroundColor: AppColors.skipText,
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 12,
-                                          vertical: 12,
-                                        ),
-                                      ),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          const Icon(
-                                            Icons.arrow_back_rounded,
-                                            size: 18,
-                                            color: AppColors.skipText,
+                            Flexible(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 200),
+                                  child: _currentPage == 0
+                                      ? TextButton(
+                                          key: const ValueKey('skip_btn'),
+                                          onPressed: _navigateToMpin,
+                                          style: TextButton.styleFrom(
+                                            foregroundColor: AppColors.skipText,
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 12,
+                                              vertical: 12,
+                                            ),
                                           ),
-                                          const SizedBox(width: 6),
-                                          Text(
-                                            'Back',
+                                          child: Text(
+                                            'Skip',
                                             style: GoogleFonts.plusJakartaSans(
                                               fontSize: 16,
                                               fontWeight: FontWeight.w500,
                                               color: AppColors.skipText,
                                             ),
                                           ),
-                                        ],
-                                      ),
-                                    ),
+                                        )
+                                      : TextButton(
+                                          key: const ValueKey('back_btn'),
+                                          onPressed: _onBackPressed,
+                                          style: TextButton.styleFrom(
+                                            foregroundColor: AppColors.skipText,
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 12,
+                                              vertical: 12,
+                                            ),
+                                          ),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              const Icon(
+                                                Icons.arrow_back_rounded,
+                                                size: 18,
+                                                color: AppColors.skipText,
+                                              ),
+                                              const SizedBox(width: 6),
+                                              Text(
+                                                'Back',
+                                                style: GoogleFonts.plusJakartaSans(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.w500,
+                                                  color: AppColors.skipText,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                ),
+                              ),
                             ),
 
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(30),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: AppColors.brandMint.withValues(
-                                      alpha: 0.28,
-                                    ),
-                                    blurRadius: 18,
-                                    offset: const Offset(0, 8),
-                                  ),
-                                ],
-                              ),
-                              child: ElevatedButton(
-                                onPressed: _onNextPressed,
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: AppColors.brandMint,
-                                  foregroundColor: Colors.white,
-                                  elevation: 0,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 30,
-                                    vertical: 14,
-                                  ),
-                                  shape: RoundedRectangleBorder(
+                            const SizedBox(width: 12),
+
+                            Flexible(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerRight,
+                                child: Container(
+                                  decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(30),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: AppColors.brandMint.withValues(
+                                          alpha: 0.28,
+                                        ),
+                                        blurRadius: 18,
+                                        offset: const Offset(0, 8),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      'Next',
-                                      style: GoogleFonts.plusJakartaSans(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.white,
+                                  child: ElevatedButton(
+                                    onPressed: _onNextPressed,
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: AppColors.brandMint,
+                                      foregroundColor: Colors.white,
+                                      elevation: 0,
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 24,
+                                        vertical: 14,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(30),
                                       ),
                                     ),
-                                    const SizedBox(width: 8),
-                                    const Icon(
-                                      Icons.arrow_forward_rounded,
-                                      size: 18,
-                                      color: Colors.white,
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          _currentPage == _slides.length - 1
+                                              ? 'Get Started'
+                                              : 'Next',
+                                          style: GoogleFonts.plusJakartaSans(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w600,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        const Icon(
+                                          Icons.arrow_forward_rounded,
+                                          size: 18,
+                                          color: Colors.white,
+                                        ),
+                                      ],
                                     ),
-                                  ],
+                                  ),
                                 ),
                               ),
                             ),
